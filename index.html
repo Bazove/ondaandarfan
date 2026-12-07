@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15171d">
+<title>onda andar — экспериментальная версия</title>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.className="intro";setTimeout(function(){document.documentElement.classList.remove("intro")},20000)}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<aside class="rail l" aria-hidden="true"><div class="drift" id="dl"></div><p class="rt"><span id="clk">--:--</span> спб<br>59.93°n 30.34°e<br>signal: red weather</p></aside>
+<aside class="rail r" aria-hidden="true"><div class="prog"><i id="pg"></i></div><div class="drift" id="dr"></div><p class="rt" id="pc">0%</p></aside>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="ttl glitch heavy" id="sh"><span data-t="onda">onda</span><span data-t="andar">andar</span></div>
+  <p class="hint">прокрути вниз ↓</p>
+</div>
+<button class="wake" id="wake" type="button"><i class="z">z</i><i class="z">z</i><i class="z">z</i><b>wake up?</b><small id="wsm">здесь так спокойно</small></button>
+<p class="calm" id="calm" aria-hidden="true"></p>
+<div class="crt" aria-hidden="true"></div>
+<div class="off" aria-hidden="true"></div>
+
+<header class="top">
+  <a href="#home" class="logo">type_0</a>
+  <nav>
+    <a href="#bio">био</a>
+    <a href="#albums">альбомы</a>
+    <a href="#fav">любимые</a>
+    <a href="#tracks">треки</a>
+  </nav>
+  <button id="sleep" type="button" aria-pressed="false">sleep mode</button>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <p class="boot" id="boot">&gt; loading onda_andar.exe_</p>
+    <h1 class="glitch" id="h1"><span data-t="onda">onda</span><span data-t="andar">andar</span></h1>
+    <p class="lead">иван матвейкин, санкт-петербург. рэп, клауд, эмбиент и вичхаус из комнаты со звукорежиссёрским пультом и фотошопом. #2016</p>
+    <div class="chips"><span>ШИПЫ</span><span>type_0</span><span>#2016</span><span>TRV</span></div>
+    <a class="btn" href="https://music.yandex.ru/search?text=onda%20andar" target="_blank" rel="noopener">слушать в яндекс музыке</a>
+    <figure class="photo">
+      <div class="ph"><span>onda andar</span></div>
+      <img src="https://avatars.yandex.net/get-music-content/19999910/9e8a53c5.p.23147165/1000x1000" alt="onda andar" referrerpolicy="no-referrer" onerror="this.remove()">
+    </figure>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+
+  <section id="bio" class="block">
+    <h2>кто это</h2>
+    <div class="cols">
+      <p>onda andar — настоящее имя иван матвейкин, родился 24 марта 2003 года в санкт-петербурге. российский рэп-исполнитель, продюсер, звукорежиссёр и графический дизайнер.</p>
+      <p>первые эксперименты выкладывал на SoundCloud под ником ШИПЫ, был в объединении #2016. в октябре 2024 сменил псевдоним на onda andar. сам сводит треки и рисует обложки в дизайн-проекте type_0.</p>
+      <p>известность пришла в феврале 2026 с альбомом KIDSCRY2DAY на лейбле TRV. звук на стыке клауд-рэпа, эмбиента и вичхауса: ночной, слегка сломанный, очень интернетовский.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>2003</dt><dd>год рождения</dd></div>
+      <div><dt>2020</dt><dd>начало пути</dd></div>
+      <div><dt>122 млн</dt><dd>прослушиваний в Spotify</dd></div>
+    </dl>
+  </section>
+
+  <section id="albums" class="block">
+    <h2>альбомы</h2>
+    <div class="albums">
+      <article class="album a1">
+        <div class="cover"><b>KIDS<br>CRY<br>2DAY</b>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIBu7ixSmdVFYGrwNBL5j22camBOB_fUDEG_sK3PAX92sqzZ34fXMQH7s&s=10" alt="обложка KIDSCRY2DAY" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+        <h3>KIDSCRY2DAY</h3>
+        <p>студийный альбом, февраль 2026, лейбл TRV. внутри credits song: про время, которое ушло, и вечеринку, после которой ничего не осталось.</p>
+        <p class="meta">33,4 млн прослушиваний</p>
+        <a class="lnk" href="https://music.yandex.ru/search?text=onda%20andar%20KIDSCRY2DAY" target="_blank" rel="noopener">яндекс музыка</a>
+      </article>
+      <article class="album a2">
+        <div class="cover"><b>pharaoh<br>season</b>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRq6VgkfVx0gMikzLJZbeebDlUFYbwx8gtEWHSTGcOK5Wiw3x-mjl7kOLAD&s=1" alt="обложка pharaohseason" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+        <h3>pharaohseason</h3>
+        <p>ещё один альбом в каталоге Spotify. дату выхода и состав допишем после сверки.</p>
+        <p class="meta">3,8 млн прослушиваний</p>
+        <a class="lnk" href="https://music.yandex.ru/search?text=onda%20andar%20pharaohseason" target="_blank" rel="noopener">яндекс музыка</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="fav" class="block">
+    <h2>мои любимые</h2>
+    <div class="favs" id="favs"></div>
+  </section>
+
+  <section id="tracks" class="block">
+    <h2>самые слушаемые</h2>
+    <div class="roulette">
+      <button id="roll" type="button">рандомный трек</button>
+      <div id="pick" aria-live="polite">не знаешь, с чего начать? нажми.</div>
+    </div>
+    <ol class="tracks" id="list"></ol>
+    <p class="note">данные kworb, Spotify, на 28 ноября 2026.</p>
+  </section>
+</main>
+
+<footer>
+  <p>неофициальный фан-сайт. музыка и обложки принадлежат автору и лейблу.</p>
+  <p id="y"></p>
+  <p>made by bazove</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
